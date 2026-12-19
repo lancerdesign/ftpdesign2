@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Northline Coat &amp; Trim — Toronto Residential &amp; Cabinet Painting</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f2ea;
+      --surface: #fffdf9;
+      --surface-alt: #ede6d8;
+      --ink: #18211d;
+      --ink-muted: #536059;
+      --accent: #1d4e3e;
+      --accent-dark: #13362a;
+      --terracotta: #b85d3b;
+      --gold: #c49a45;
+      --border: rgba(24, 33, 29, 0.12);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 10px;
+      --shadow-sm: 0 8px 24px rgba(24, 33, 29, 0.06);
+      --shadow-lg: 0 24px 60px rgba(24, 33, 29, 0.12);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    /* Scroll Progress Bar */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      z-index: 1000;
+      background: rgba(24, 33, 29, 0.06);
+      pointer-events: none;
+    }
+
+    .scroll-progress__bar {
+      height: 100%;
+      width: 100%;
+      transform-origin: left center;
+      transform: scaleX(0);
+      background: linear-gradient(90deg, var(--accent), var(--terracotta), var(--gold));
+      will-change: transform;
+    }
+
+    /* Header / Nav */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(246, 242, 234, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav__inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .brand__mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--accent);
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 6px 16px rgba(29, 78, 62, 0.25);
+    }
+
+    .brand__mark::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 34%;
+      background: var(--gold);
+    }
+
+    .brand__mark span {
+      position: relative;
+      z-index: 1;
+      color: #fff;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .nav__links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .nav__links a {
+      position: relative;
+      transition: color 0.25s ease;
+    }
+
+    .nav__links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 100%;
+      height: 2px;
+      background: var(--terracotta);
+      transform: scaleX(0);
+      transform-origin: right center;
+      transition: transform 0.3s var(--ease-out);
+    }
+
+    .nav__links a:hover {
+      color: var(--ink);
+    }
+
+    .nav__links a:hover::after {
+      transform: scaleX(1);
+      transform-origin: left center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn--primary {
+      background: var(--accent);
+      color: #fffdf9;
+      box-shadow: 0 10px 24px rgba(29, 78, 62, 0.22);
+    }
+
+    .btn--primary:hover {
+      background: var(--accent-dark);
+      box-shadow: 0 14px 28px rgba(29, 78, 62, 0.3);
+    }
+
+    .btn--ghost {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--ink);
+    }
+
+    .btn--ghost:hover {
+      border-color: var(--ink);
+      background: rgba(24, 33, 29, 0.04);
+    }
+
+    /* Hero */
+    .hero {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 64px 24px 72px;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+
+    .eyebrow__dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--terracotta);
+      animation: pulseDot 2.4s ease-in-out infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.65; }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 5.4vw, 4.6rem);
+      margin-bottom: 20px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--terracotta);
+    }
+
+    .hero__lead {
+      font-size: 1.08rem;
+      color: var(--ink-muted);
+      max-width: 54ch;
+      margin-bottom: 28px;
+    }
+
+    .hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+
+    .hero__stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat strong {
+      display: block;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 2rem;
+      line-height: 1;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .stat span {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    /* Interactive Swatch & Room Stage */
+    .swatch-stage {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+
+    .room-canvas {
+      border-radius: var(--radius-md);
+      padding: 26px;
+      min-height: 310px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      background-color: #d8dfd7;
+      transition: background-color 0.55s var(--ease-out);
+    }
+
+    .room-canvas__moulding {
+      position: absolute;
+      inset: 14px;
+      border: 2px solid rgba(255, 253, 249, 0.72);
+      border-radius: 12px;
+      pointer-events: none;
+    }
+
+    .room-canvas__badge {
+      position: relative;
+      z-index: 1;
+      align-self: flex-start;
+      background: rgba(255, 253, 249, 0.9);
+      backdrop-filter: blur(8px);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .room-canvas__card {
+      position: relative;
+      z-index: 1;
+      background: rgba(255, 253, 249, 0.94);
+      backdrop-filter: blur(10px);
+      border-radius: var(--radius-sm);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.35s var(--ease-out);
+    }
+
+    .room-canvas__swatch-name {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.65rem;
+      font-weight: 600;
+      line-height: 1.1;
+    }
+
+    .room-canvas__meta {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    .swatch-picker {
+      margin-top: 18px;
+    }
+
+    .swatch-picker__label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+
+    .swatch-btn {
+      border: 2px solid transparent;
+      border-radius: 12px;
+      padding: 6px;
+      background: var(--bg);
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.22s var(--ease-out), border-color 0.22s ease;
+    }
+
+    .swatch-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .swatch-btn.is-active {
+      border-color: var(--ink);
+      background: #fff;
+    }
+
+    .swatch-chip {
+      height: 34px;
+      border-radius: 8px;
+      margin-bottom: 6px;
+      border: 1px solid rgba(24, 33, 29, 0.1);
+    }
+
+    .swatch-btn span {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Marquee Strip */
+    .marquee {
+      background: var(--ink);
+      color: #
