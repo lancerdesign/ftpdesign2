@@ -12,16 +12,17 @@
       --ink: #18211d;
       --ink-muted: #536059;
       --accent: #1d4e3e;
-      --accent-dark: #13362a;
+      --accent-dark: #123328;
       --terracotta: #b85d3b;
       --gold: #c49a45;
       --border: rgba(24, 33, 29, 0.14);
-      --radius-lg: 24px;
-      --radius-md: 16px;
-      --radius-sm: 10px;
-      --shadow-sm: 0 8px 24px rgba(24, 33, 29, 0.06);
-      --shadow-lg: 0 24px 60px rgba(24, 33, 29, 0.12);
+      --radius-lg: 26px;
+      --radius-md: 18px;
+      --radius-sm: 12px;
+      --shadow-sm: 0 10px 26px rgba(24, 33, 29, 0.06);
+      --shadow-lg: 0 28px 70px rgba(24, 33, 29, 0.14);
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
       --font-serif: Georgia, "Times New Roman", Times, serif;
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
@@ -48,7 +49,7 @@
     h1, h2, h3, .serif {
       font-family: var(--font-serif);
       font-weight: 600;
-      line-height: 1.1;
+      line-height: 1.08;
       letter-spacing: -0.02em;
     }
 
@@ -62,13 +63,43 @@
       color: inherit;
     }
 
+    /* Custom Ambient Cursor Halo (pointer devices only) */
+    .cursor-halo {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(184, 93, 59, 0.55);
+      background: radial-gradient(circle, rgba(196, 154, 69, 0.14) 0%, transparent 72%);
+      pointer-events: none;
+      z-index: 950;
+      transform: translate3d(-120px, -120px, 0) scale(1);
+      transition: width 0.25s var(--ease-out), height 0.25s var(--ease-out), border-color 0.25s ease, background-color 0.25s ease;
+      will-change: transform;
+    }
+
+    .cursor-halo.is-active {
+      width: 52px;
+      height: 52px;
+      border-color: var(--accent);
+      background: radial-gradient(circle, rgba(29, 78, 62, 0.16) 0%, transparent 72%);
+    }
+
+    @media (hover: none), (prefers-reduced-motion: reduce) {
+      .cursor-halo {
+        display: none;
+      }
+    }
+
     /* Scroll Progress Bar */
     .scroll-progress {
       position: fixed;
       top: 0;
       left: 0;
       width: 100%;
-      height: 3px;
+      height: 4px;
       z-index: 1000;
       background-color: rgba(24, 33, 29, 0.08);
       pointer-events: none;
@@ -88,16 +119,16 @@
       position: sticky;
       top: 0;
       z-index: 900;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      background-color: rgba(246, 242, 234, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background-color: rgba(246, 242, 234, 0.9);
       border-bottom: 1px solid var(--border);
     }
 
     .nav__inner {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 16px 24px;
+      padding: 15px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -113,23 +144,34 @@
     }
 
     .brand__mark {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
       background-color: var(--accent);
       display: grid;
       place-items: center;
       position: relative;
       overflow: hidden;
-      box-shadow: 0 6px 16px rgba(29, 78, 62, 0.25);
+      box-shadow: 0 8px 18px rgba(29, 78, 62, 0.25);
+      transition: transform 0.35s var(--ease-spring);
+    }
+
+    .brand:hover .brand__mark {
+      transform: rotate(-6deg) scale(1.05);
     }
 
     .brand__mark::after {
       content: "";
       position: absolute;
       inset: auto 0 0 0;
-      height: 34%;
+      height: 35%;
       background-color: var(--gold);
+      transform-origin: bottom;
+      transition: transform 0.35s var(--ease-out);
+    }
+
+    .brand:hover .brand__mark::after {
+      transform: scaleY(1.22);
     }
 
     .brand__mark span {
@@ -137,7 +179,7 @@
       z-index: 1;
       color: #ffffff;
       font-family: var(--font-serif);
-      font-size: 1.2rem;
+      font-size: 1.25rem;
       font-weight: 700;
     }
 
@@ -165,7 +207,7 @@
       background-color: var(--terracotta);
       transform: scaleX(0);
       transform-origin: right center;
-      transition: transform 0.3s var(--ease-out);
+      transition: transform 0.32s var(--ease-out);
     }
 
     .nav__links a:hover {
@@ -188,26 +230,26 @@
       font-weight: 600;
       font-size: 0.92rem;
       cursor: pointer;
-      transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), background-color 0.25s ease, border-color 0.25s ease;
+      transition: transform 0.28s var(--ease-spring), box-shadow 0.28s var(--ease-out), background-color 0.25s ease, border-color 0.25s ease;
     }
 
     .btn:hover {
-      transform: translateY(-2px);
+      transform: translateY(-3px);
     }
 
     .btn:active {
-      transform: translateY(0);
+      transform: translateY(0) scale(0.98);
     }
 
     .btn--primary {
       background-color: var(--accent);
       color: #fffdf9;
-      box-shadow: 0 10px 24px rgba(29, 78, 62, 0.22);
+      box-shadow: 0 12px 26px rgba(29, 78, 62, 0.24);
     }
 
     .btn--primary:hover {
       background-color: var(--accent-dark);
-      box-shadow: 0 14px 28px rgba(29, 78, 62, 0.3);
+      box-shadow: 0 16px 32px rgba(29, 78, 62, 0.32);
     }
 
     .btn--ghost {
@@ -225,11 +267,33 @@
     .hero {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 64px 24px 72px;
+      padding: 60px 24px 72px;
       display: grid;
-      grid-template-columns: 1.08fr 0.92fr;
+      grid-template-columns: 1.06fr 0.94fr;
       gap: 44px;
       align-items: center;
+    }
+
+    .hero-enter {
+      opacity: 0;
+      transform: translateY(22px);
+      animation: heroRise 0.8s var(--ease-out) forwards;
+    }
+
+    .hero-enter--d1 { animation-delay: 0.08s; }
+    .hero-enter--d2 { animation-delay: 0.16s; }
+    .hero-enter--d3 { animation-delay: 0.24s; }
+    .hero-enter--d4 { animation-delay: 0.34s; }
+
+    @keyframes heroRise {
+      from {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     .eyebrow {
@@ -240,63 +304,65 @@
       border-radius: 999px;
       background-color: var(--surface-alt);
       border: 1px solid var(--border);
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
       color: var(--accent);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .eyebrow__dot {
-      width: 7px;
-      height: 7px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       background-color: var(--terracotta);
-      animation: pulseDot 2.4s ease-in-out infinite;
+      animation: pulseDot 2.2s ease-in-out infinite;
     }
 
     @keyframes pulseDot {
       0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.45); opacity: 0.65; }
+      50% { transform: scale(1.5); opacity: 0.6; }
     }
 
     .hero h1 {
-      font-size: clamp(2.8rem, 5.4vw, 4.5rem);
-      margin-bottom: 20px;
+      font-size: clamp(2.85rem, 5.4vw, 4.65rem);
+      margin-bottom: 18px;
     }
 
     .hero h1 em {
       font-style: italic;
       color: var(--terracotta);
+      position: relative;
+      display: inline-block;
     }
 
     .hero__lead {
       font-size: 1.06rem;
       color: var(--ink-muted);
       max-width: 54ch;
-      margin-bottom: 28px;
+      margin-bottom: 26px;
     }
 
     .hero__actions {
       display: flex;
       flex-wrap: wrap;
       gap: 14px;
-      margin-bottom: 36px;
+      margin-bottom: 34px;
     }
 
     .hero__stats {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 16px;
-      padding-top: 24px;
+      padding-top: 22px;
       border-top: 1px solid var(--border);
     }
 
     .stat strong {
       display: block;
       font-family: var(--font-serif);
-      font-size: 2rem;
+      font-size: 2.05rem;
       line-height: 1;
       color: var(--ink);
       margin-bottom: 4px;
@@ -312,73 +378,172 @@
       background-color: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 24px;
+      padding: 22px;
       box-shadow: var(--shadow-lg);
-      position: relative;
+    }
+
+    .stage-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .light-pills {
+      display: inline-flex;
+      gap: 6px;
+      background-color: var(--bg);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .light-btn {
+      border: none;
+      background: transparent;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: background-color 0.22s ease, color 0.22s ease;
+    }
+
+    .light-btn.is-active {
+      background-color: var(--ink);
+      color: #fffdf9;
     }
 
     .room-canvas {
       border-radius: var(--radius-md);
-      padding: 26px;
-      min-height: 310px;
+      padding: 24px;
+      min-height: 315px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       position: relative;
       overflow: hidden;
       background-color: #cbd5c8;
-      transition: background-color 0.55s var(--ease-out);
+      transition: background-color 0.55s var(--ease-out), filter 0.45s var(--ease-out);
+    }
+
+    .room-canvas[data-light="warm"] {
+      filter: sepia(0.14) saturate(1.12) brightness(0.98);
+    }
+
+    .room-canvas[data-light="crisp"] {
+      filter: saturate(0.94) brightness(1.03);
+    }
+
+    .room-canvas[data-light="evening"] {
+      filter: sepia(0.24) saturate(1.08) brightness(0.88);
+    }
+
+    /* Before/After Prep Wipe Overlay */
+    .room-canvas__before {
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        -45deg,
+        #dcd5c7,
+        #dcd5c7 12px,
+        #cfc6b5 12px,
+        #cfc6b5 24px
+      );
+      opacity: 0;
+      transform: translateX(-18px);
+      transition: opacity 0.45s var(--ease-out), transform 0.45s var(--ease-out);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .room-canvas.is-before .room-canvas__before {
+      opacity: 0.88;
+      transform: translateX(0);
     }
 
     .room-canvas__moulding {
-      position: absolute;
-      inset: 14px;
-      border: 2px solid rgba(255, 253, 249, 0.75);
+      position: relative;
+      z-index: 1;
+      border: 2px solid rgba(255, 253, 249, 0.78);
       border-radius: 12px;
-      pointer-events: none;
+      padding: 18px;
+      min-height: 266px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .room-canvas__top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     .room-canvas__badge {
-      position: relative;
-      z-index: 1;
-      align-self: flex-start;
-      background-color: rgba(255, 253, 249, 0.92);
+      background-color: rgba(255, 253, 249, 0.94);
       padding: 6px 12px;
       border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
+      font-size: 0.76rem;
+      font-weight: 700;
       color: var(--ink);
     }
 
+    .coat-toggle {
+      background-color: var(--ink);
+      color: #fffdf9;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.25s var(--ease-spring), background-color 0.25s ease;
+    }
+
+    .coat-toggle:hover {
+      transform: scale(1.04);
+      background-color: var(--terracotta);
+    }
+
     .room-canvas__card {
-      position: relative;
-      z-index: 1;
-      background-color: rgba(255, 253, 249, 0.95);
+      background-color: rgba(255, 253, 249, 0.96);
       border-radius: var(--radius-sm);
       padding: 18px;
       box-shadow: var(--shadow-sm);
+      transform: translateY(0);
+      transition: transform 0.35s var(--ease-spring);
+    }
+
+    .room-canvas__card.is-popping {
+      transform: translateY(-4px);
     }
 
     .room-canvas__swatch-name {
       font-family: var(--font-serif);
-      font-size: 1.65rem;
+      font-size: 1.7rem;
       font-weight: 600;
       line-height: 1.1;
     }
 
     .room-canvas__meta {
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       color: var(--ink-muted);
       margin-top: 4px;
     }
 
     .swatch-picker {
-      margin-top: 18px;
+      margin-top: 16px;
     }
 
     .swatch-picker__label {
-      font-size: 0.78rem;
-      font-weight: 600;
+      font-size: 0.76rem;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--ink-muted);
@@ -399,20 +564,21 @@
       background-color: var(--bg);
       cursor: pointer;
       text-align: left;
-      transition: transform 0.22s var(--ease-out), border-color 0.22s ease;
+      transition: transform 0.28s var(--ease-spring), border-color 0.22s ease, background-color 0.22s ease;
     }
 
     .swatch-btn:hover {
-      transform: translateY(-2px);
+      transform: translateY(-4px);
     }
 
     .swatch-btn.is-active {
       border-color: var(--ink);
       background-color: #ffffff;
+      transform: translateY(-2px);
     }
 
     .swatch-chip {
-      height: 34px;
+      height: 36px;
       border-radius: 8px;
       margin-bottom: 6px;
       border: 1px solid rgba(24, 33, 29, 0.12);
@@ -431,7 +597,7 @@
     .marquee {
       background-color: var(--ink);
       color: #f6f2ea;
-      padding: 14px 0;
+      padding: 15px 0;
       overflow: hidden;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -441,11 +607,11 @@
       display: flex;
       gap: 36px;
       width: max-content;
-      animation: marqueeScroll 28s linear infinite;
-      font-size: 0.86rem;
-      letter-spacing: 0.04em;
+      animation: marqueeScroll 26s linear infinite;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
-      font-weight: 500;
+      font-weight: 600;
     }
 
     .marquee:hover .marquee__track {
@@ -481,11 +647,11 @@
       justify-content: space-between;
       align-items: flex-end;
       gap: 24px;
-      margin-bottom: 42px;
+      margin-bottom: 38px;
     }
 
     .section__head h2 {
-      font-size: clamp(2.1rem, 4vw, 3.2rem);
+      font-size: clamp(2.15rem, 4vw, 3.25rem);
       max-width: 18ch;
     }
 
@@ -516,12 +682,17 @@
       font-weight: 600;
       color: var(--ink-muted);
       cursor: pointer;
-      transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s var(--ease-out);
+      transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s var(--ease-spring);
+    }
+
+    .tab-btn:hover {
+      color: var(--ink);
     }
 
     .tab-btn.is-active {
       background-color: var(--accent);
       color: #fffdf9;
+      transform: scale(1.02);
     }
 
     .cards-grid {
@@ -536,21 +707,27 @@
       border-radius: var(--radius-md);
       padding: 28px;
       box-shadow: var(--shadow-sm);
-      transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out), border-color 0.3s ease;
+      transition: transform 0.38s var(--ease-spring), box-shadow 0.35s var(--ease-out), border-color 0.3s ease;
     }
 
     .card:hover {
-      transform: translateY(-6px);
+      transform: translateY(-8px);
       box-shadow: var(--shadow-lg);
       border-color: rgba(29, 78, 62, 0.35);
     }
 
     .card__num {
       font-family: var(--font-serif);
-      font-size: 1.5rem;
+      font-size: 1.55rem;
       color: var(--terracotta);
       font-weight: 700;
       margin-bottom: 10px;
+      display: inline-block;
+      transition: transform 0.3s var(--ease-spring);
+    }
+
+    .card:hover .card__num {
+      transform: translateX(4px);
     }
 
     .card h3 {
@@ -568,10 +745,25 @@
       display: inline-block;
       font-size: 0.78rem;
       font-weight: 600;
-      padding: 5px 11px;
+      padding: 5px 12px;
       border-radius: 999px;
       background-color: var(--bg);
       color: var(--accent);
+    }
+
+    @keyframes cardPopIn {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .card--animated {
+      animation: cardPopIn 0.45s var(--ease-out) both;
     }
 
     /* Process / Neighbourhoods Split */
@@ -602,6 +794,12 @@
       grid-template-columns: 44px 1fr;
       gap: 16px;
       align-items: start;
+      transition: transform 0.32s var(--ease-spring), box-shadow 0.3s var(--ease-out);
+    }
+
+    .step-item:hover {
+      transform: translateX(6px);
+      box-shadow: var(--shadow-sm);
     }
 
     .step-item__badge {
@@ -659,11 +857,11 @@
       border: 1px solid var(--border);
       font-size: 0.85rem;
       font-weight: 500;
-      transition: transform 0.2s var(--ease-out), background-color 0.2s ease, color 0.2s ease;
+      transition: transform 0.25s var(--ease-spring), background-color 0.22s ease, color 0.22s ease;
     }
 
     .zone-pill:hover {
-      transform: translateY(-2px);
+      transform: translateY(-3px) scale(1.03);
       background-color: var(--accent);
       color: #ffffff;
       border-color: var(--accent);
@@ -744,8 +942,14 @@
     }
 
     .estimate-preview strong {
-      font-size: 1.05rem;
+      font-size: 1.08rem;
       color: var(--accent);
+      transition: transform 0.25s var(--ease-spring);
+      display: inline-block;
+    }
+
+    .estimate-preview strong.is-updated {
+      transform: scale(1.06);
     }
 
     .form-status {
@@ -775,8 +979,8 @@
     /* Scroll Reveal Animations (transform & opacity only) */
     .reveal {
       opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out);
+      transform: translateY(22px);
+      transition: opacity 0.68s var(--ease-out), transform 0.68s var(--ease-out);
       will-change: transform, opacity;
     }
 
@@ -788,8 +992,12 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .eyebrow__dot,
-      .marquee__track {
-        animation: none;
+      .marquee__track,
+      .hero-enter,
+      .card--animated {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
       }
       .reveal {
         opacity: 1;
@@ -800,7 +1008,11 @@
       .card,
       .swatch-btn,
       .zone-pill,
-      .room-canvas {
+      .step-item,
+      .room-canvas,
+      .brand__mark,
+      .brand__mark::after,
+      .coat-toggle {
         transition: none;
       }
     }
@@ -832,6 +1044,8 @@
   </style>
 </head>
 <body>
+  <div class="cursor-halo" id="cursorHalo" aria-hidden="true"></div>
+
   <div class="scroll-progress" aria-hidden="true">
     <div class="scroll-progress__bar" id="scrollBar"></div>
   </div>
@@ -855,43 +1069,59 @@
   <main id="top">
     <section class="hero">
       <div>
-        <div class="eyebrow">
+        <div class="eyebrow hero-enter">
           <span class="eyebrow__dot" aria-hidden="true"></span>
           <span>Serving Greater Toronto Homes &amp; Condos</span>
         </div>
-        <h1>Architectural finishes that make Toronto rooms feel <em>composed</em>.</h1>
-        <p class="hero__lead">
+        <h1 class="hero-enter hero-enter--d1">Architectural finishes that make Toronto rooms feel <em>composed</em>.</h1>
+        <p class="hero__lead hero-enter hero-enter--d2">
           Clean prep, crisp cut lines, low-VOC coatings, and cabinet spray finishes built for heritage semis, modern condos, and busy family homes across the GTA.
         </p>
-        <div class="hero__actions">
+        <div class="hero__actions hero-enter hero-enter--d3">
           <a href="#quote" class="btn btn--primary">Request a Free Quote</a>
           <a href="#services" class="btn btn--ghost">Explore Services</a>
         </div>
-        <div class="hero__stats">
+        <div class="hero__stats hero-enter hero-enter--d4">
           <div class="stat">
-            <strong>4.9 ★</strong>
+            <strong data-count-target="4.9" data-decimals="1" data-suffix=" ★">4.9 ★</strong>
             <span>Local homeowner rating</span>
           </div>
           <div class="stat">
-            <strong>2-Yr</strong>
+            <strong data-count-target="2" data-decimals="0" data-suffix="-Yr">2-Yr</strong>
             <span>Workmanship warranty</span>
           </div>
           <div class="stat">
-            <strong>100%</strong>
+            <strong data-count-target="100" data-decimals="0" data-suffix="%">100%</strong>
             <span>Dust-controlled prep</span>
           </div>
         </div>
       </div>
 
-      <aside class="swatch-stage" aria-label="Interactive wall colour previewer">
-        <div class="room-canvas" id="roomCanvas">
-          <div class="room-canvas__moulding" aria-hidden="true"></div>
-          <div class="room-canvas__badge" id="roomFinishBadge">Eggshell • Low-VOC</div>
-          <div class="room-canvas__card">
-            <div class="room-canvas__swatch-name" id="swatchTitle">Rosedale Sage</div>
-            <p class="room-canvas__meta" id="swatchDesc">
-              Muted botanical green that softens bright south-facing Toronto light.
-            </p>
+      <aside class="swatch-stage hero-enter hero-enter--d2" aria-label="Interactive wall colour and lighting previewer">
+        <div class="stage-toolbar">
+          <span class="swatch-picker__label" style="margin-bottom:0;">Room Lighting</span>
+          <div class="light-pills" role="group" aria-label="Simulate room lighting">
+            <button type="button" class="light-btn is-active" data-light="crisp">Daylight</button>
+            <button type="button" class="light-btn" data-light="warm">Morning Sun</button>
+            <button type="button" class="light-btn" data-light="evening">Evening Lamp</button>
+          </div>
+        </div>
+
+        <div class="room-canvas" id="roomCanvas" data-light="crisp">
+          <div class="room-canvas__before" aria-hidden="true"></div>
+          <div class="room-canvas__moulding">
+            <div class="room-canvas__top">
+              <div class="room-canvas__badge" id="roomFinishBadge">Eggshell • Low-VOC</div>
+              <button type="button" class="coat-toggle" id="coatToggleBtn" aria-pressed="false">
+                Preview Unprepped Wall
+              </button>
+            </div>
+            <div class="room-canvas__card" id="swatchCard">
+              <div class="room-canvas__swatch-name" id="swatchTitle">Rosedale Sage</div>
+              <p class="room-canvas__meta" id="swatchDesc">
+                Muted botanical green that softens bright south-facing Toronto light.
+              </p>
+            </div>
           </div>
         </div>
 
@@ -928,7 +1158,7 @@
         </p>
       </div>
 
-      <div class="tabs" role="tablist" aria-label="Service categories">
+      <div class="tabs reveal" role="tablist" aria-label="Service categories">
         <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-filter="all">All Services</button>
         <button type="button" class="tab-btn" role="tab" aria-selected="false" data-filter="interior">Interior &amp; Trim</button>
         <button type="button" class="tab-btn" role="tab" aria-selected="false" data-filter="cabinetry">Cabinetry</button>
@@ -1165,19 +1395,113 @@
         }
       ];
 
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      // Ambient spring-lerp cursor aura on desktop
+      const cursorHalo = document.getElementById("cursorHalo");
+      if (cursorHalo && !prefersReducedMotion && window.matchMedia("(pointer: fine)").matches) {
+        let targetX = -120;
+        let targetY = -120;
+        let currentX = -120;
+        let currentY = -120;
+        let rafId = null;
+
+        function tickCursor() {
+          currentX += (targetX - currentX) * 0.16;
+          currentY += (targetY - currentY) * 0.16;
+          cursorHalo.style.transform = `translate3d(${currentX - 17}px, ${currentY - 17}px, 0)`;
+          rafId = window.requestAnimationFrame(tickCursor);
+        }
+
+        window.addEventListener("pointermove", (e) => {
+          targetX = e.clientX;
+          targetY = e.clientY;
+          if (!rafId) rafId = window.requestAnimationFrame(tickCursor);
+        }, { passive: true });
+
+        document.addEventListener("pointerover", (e) => {
+          if (e.target.closest("a, button, .card, .zone-pill, .swatch-btn")) {
+            cursorHalo.classList.add("is-active");
+          }
+        });
+
+        document.addEventListener("pointerout", (e) => {
+          if (e.target.closest("a, button, .card, .zone-pill, .swatch-btn")) {
+            cursorHalo.classList.remove("is-active");
+          }
+        });
+      }
+
+      // Hero stat count-up
+      function animateCounters() {
+        const counters = document.querySelectorAll("[data-count-target]");
+        counters.forEach((el) => {
+          const target = Number(el.dataset.countTarget);
+          const decimals = Number(el.dataset.decimals || 0);
+          const suffix = el.dataset.suffix || "";
+          if (prefersReducedMotion || Number.isNaN(target)) {
+            el.textContent = `${target.toFixed(decimals)}${suffix}`;
+            return;
+          }
+          const duration = 900;
+          const start = performance.now();
+          function step(now) {
+            const p = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - p, 3);
+            const val = target * eased;
+            el.textContent = `${val.toFixed(decimals)}${suffix}`;
+            if (p < 1) window.requestAnimationFrame(step);
+          }
+          window.requestAnimationFrame(step);
+        });
+      }
+      animateCounters();
+
+      // Interactive swatches + lighting + unprepped preview
       const swatchGrid = document.getElementById("swatchGrid");
       const roomCanvas = document.getElementById("roomCanvas");
       const swatchTitle = document.getElementById("swatchTitle");
       const swatchDesc = document.getElementById("swatchDesc");
       const roomFinishBadge = document.getElementById("roomFinishBadge");
+      const swatchCard = document.getElementById("swatchCard");
+      const coatToggleBtn = document.getElementById("coatToggleBtn");
+
+      let currentSwatchIndex = 0;
+      let isBeforeMode = false;
+
+      function syncRoomDisplay() {
+        const item = SWATCHES[currentSwatchIndex];
+        if (!item || !roomCanvas) return;
+
+        roomCanvas.classList.toggle("is-before", isBeforeMode);
+        if (isBeforeMode) {
+          swatchTitle.textContent = "Before Prep & Prime";
+          swatchDesc.textContent = "Raw drywall, minor hairline cracks, and old sheen prior to sanding and two finish coats.";
+          roomFinishBadge.textContent = "Step 02 • Prep & Sanding";
+        } else {
+          roomCanvas.style.backgroundColor = item.hex;
+          swatchTitle.textContent = item.name;
+          swatchDesc.textContent = item.desc;
+          roomFinishBadge.textContent = item.finish;
+        }
+
+        if (swatchCard && !prefersReducedMotion) {
+          swatchCard.classList.remove("is-popping");
+          void swatchCard.offsetWidth;
+          swatchCard.classList.add("is-popping");
+          window.setTimeout(() => swatchCard.classList.remove("is-popping"), 360);
+        }
+      }
 
       function selectSwatch(index, buttonEl) {
-        const item = SWATCHES[index];
-        if (!item) return;
-        roomCanvas.style.backgroundColor = item.hex;
-        swatchTitle.textContent = item.name;
-        swatchDesc.textContent = item.desc;
-        roomFinishBadge.textContent = item.finish;
+        if (!SWATCHES[index]) return;
+        currentSwatchIndex = index;
+        isBeforeMode = false;
+        if (coatToggleBtn) {
+          coatToggleBtn.setAttribute("aria-pressed", "false");
+          coatToggleBtn.textContent = "Preview Unprepped Wall";
+        }
+        syncRoomDisplay();
 
         document.querySelectorAll(".swatch-btn").forEach((btn) => {
           btn.classList.remove("is-active");
@@ -1188,6 +1512,23 @@
           buttonEl.setAttribute("aria-pressed", "true");
         }
       }
+
+      coatToggleBtn?.addEventListener("click", () => {
+        isBeforeMode = !isBeforeMode;
+        coatToggleBtn.setAttribute("aria-pressed", String(isBeforeMode));
+        coatToggleBtn.textContent = isBeforeMode ? "Back to Painted Finish" : "Preview Unprepped Wall";
+        syncRoomDisplay();
+      });
+
+      document.querySelectorAll(".light-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".light-btn").forEach((b) => b.classList.remove("is-active"));
+          btn.classList.add("is-active");
+          if (roomCanvas && btn.dataset.light) {
+            roomCanvas.dataset.light = btn.dataset.light;
+          }
+        });
+      });
 
       if (swatchGrid) {
         SWATCHES.forEach((swatch, idx) => {
@@ -1210,6 +1551,7 @@
         selectSwatch(0, swatchGrid.firstElementChild);
       }
 
+      // Staggered service cards
       const servicesGrid = document.getElementById("servicesGrid");
       const tabButtons = document.querySelectorAll(".tab-btn");
 
@@ -1219,9 +1561,10 @@
           ? SERVICES
           : SERVICES.filter((s) => s.category === filter);
 
-        servicesGrid.replaceChildren(...filtered.map((item) => {
+        servicesGrid.replaceChildren(...filtered.map((item, idx) => {
           const article = document.createElement("article");
-          article.className = "card reveal is-visible";
+          article.className = "card card--animated";
+          article.style.animationDelay = `${idx * 65}ms`;
 
           const num = document.createElement("div");
           num.className = "card__num";
@@ -1255,8 +1598,8 @@
       });
       renderServices("all");
 
+      // Scroll progress & IntersectionObserver reveals
       const scrollBar = document.getElementById("scrollBar");
-      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       if (!prefersReducedMotion && "IntersectionObserver" in window) {
         let ticking = false;
@@ -1286,6 +1629,7 @@
         document.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-visible"));
       }
 
+      // Live ballpark estimator & form status
       const serviceSelect = document.getElementById("serviceType");
       const roomsInput = document.getElementById("rooms");
       const roomCountLabel = document.getElementById("roomCountLabel");
@@ -1303,6 +1647,13 @@
         const low = Math.round((base * (0.75 + count * 0.25)) / 50) * 50;
         const high = Math.round((low * 1.32) / 50) * 50;
         ballparkRange.textContent = `$${low.toLocaleString()} – $${high.toLocaleString()} CAD`;
+
+        if (!prefersReducedMotion) {
+          ballparkRange.classList.remove("is-updated");
+          void ballparkRange.offsetWidth;
+          ballparkRange.classList.add("is-updated");
+          window.setTimeout(() => ballparkRange.classList.remove("is-updated"), 250);
+        }
       }
 
       serviceSelect?.addEventListener("change", updateEstimate);
