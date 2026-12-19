@@ -4,9 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Northline Coat &amp; Trim — Toronto Residential &amp; Cabinet Painting</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #f6f2ea;
@@ -18,13 +15,15 @@
       --accent-dark: #13362a;
       --terracotta: #b85d3b;
       --gold: #c49a45;
-      --border: rgba(24, 33, 29, 0.12);
+      --border: rgba(24, 33, 29, 0.14);
       --radius-lg: 24px;
       --radius-md: 16px;
       --radius-sm: 10px;
       --shadow-sm: 0 8px 24px rgba(24, 33, 29, 0.06);
       --shadow-lg: 0 24px 60px rgba(24, 33, 29, 0.12);
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --font-serif: Georgia, "Times New Roman", Times, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
     *, *::before, *::after {
@@ -38,8 +37,8 @@
     }
 
     body {
-      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg);
+      font-family: var(--font-sans);
+      background-color: var(--bg);
       color: var(--ink);
       line-height: 1.6;
       overflow-x: hidden;
@@ -47,9 +46,9 @@
     }
 
     h1, h2, h3, .serif {
-      font-family: "Cormorant Garamond", Georgia, serif;
+      font-family: var(--font-serif);
       font-weight: 600;
-      line-height: 1.08;
+      line-height: 1.1;
       letter-spacing: -0.02em;
     }
 
@@ -71,7 +70,7 @@
       width: 100%;
       height: 3px;
       z-index: 1000;
-      background: rgba(24, 33, 29, 0.06);
+      background-color: rgba(24, 33, 29, 0.08);
       pointer-events: none;
     }
 
@@ -89,9 +88,9 @@
       position: sticky;
       top: 0;
       z-index: 900;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      background: rgba(246, 242, 234, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      background-color: rgba(246, 242, 234, 0.92);
       border-bottom: 1px solid var(--border);
     }
 
@@ -117,7 +116,7 @@
       width: 36px;
       height: 36px;
       border-radius: 10px;
-      background: var(--accent);
+      background-color: var(--accent);
       display: grid;
       place-items: center;
       position: relative;
@@ -130,14 +129,14 @@
       position: absolute;
       inset: auto 0 0 0;
       height: 34%;
-      background: var(--gold);
+      background-color: var(--gold);
     }
 
     .brand__mark span {
       position: relative;
       z-index: 1;
-      color: #fff;
-      font-family: "Cormorant Garamond", serif;
+      color: #ffffff;
+      font-family: var(--font-serif);
       font-size: 1.2rem;
       font-weight: 700;
     }
@@ -163,7 +162,7 @@
       bottom: -4px;
       width: 100%;
       height: 2px;
-      background: var(--terracotta);
+      background-color: var(--terracotta);
       transform: scaleX(0);
       transform-origin: right center;
       transition: transform 0.3s var(--ease-out);
@@ -201,25 +200,25 @@
     }
 
     .btn--primary {
-      background: var(--accent);
+      background-color: var(--accent);
       color: #fffdf9;
       box-shadow: 0 10px 24px rgba(29, 78, 62, 0.22);
     }
 
     .btn--primary:hover {
-      background: var(--accent-dark);
+      background-color: var(--accent-dark);
       box-shadow: 0 14px 28px rgba(29, 78, 62, 0.3);
     }
 
     .btn--ghost {
-      background: transparent;
+      background-color: transparent;
       border-color: var(--border);
       color: var(--ink);
     }
 
     .btn--ghost:hover {
       border-color: var(--ink);
-      background: rgba(24, 33, 29, 0.04);
+      background-color: rgba(24, 33, 29, 0.04);
     }
 
     /* Hero */
@@ -239,7 +238,7 @@
       gap: 8px;
       padding: 6px 14px;
       border-radius: 999px;
-      background: var(--surface-alt);
+      background-color: var(--surface-alt);
       border: 1px solid var(--border);
       font-size: 0.8rem;
       font-weight: 600;
@@ -253,7 +252,7 @@
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--terracotta);
+      background-color: var(--terracotta);
       animation: pulseDot 2.4s ease-in-out infinite;
     }
 
@@ -263,7 +262,7 @@
     }
 
     .hero h1 {
-      font-size: clamp(2.8rem, 5.4vw, 4.6rem);
+      font-size: clamp(2.8rem, 5.4vw, 4.5rem);
       margin-bottom: 20px;
     }
 
@@ -273,7 +272,7 @@
     }
 
     .hero__lead {
-      font-size: 1.08rem;
+      font-size: 1.06rem;
       color: var(--ink-muted);
       max-width: 54ch;
       margin-bottom: 28px;
@@ -296,7 +295,7 @@
 
     .stat strong {
       display: block;
-      font-family: "Cormorant Garamond", serif;
+      font-family: var(--font-serif);
       font-size: 2rem;
       line-height: 1;
       color: var(--ink);
@@ -310,7 +309,7 @@
 
     /* Interactive Swatch & Room Stage */
     .swatch-stage {
-      background: var(--surface);
+      background-color: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       padding: 24px;
@@ -327,14 +326,14 @@
       justify-content: space-between;
       position: relative;
       overflow: hidden;
-      background-color: #d8dfd7;
+      background-color: #cbd5c8;
       transition: background-color 0.55s var(--ease-out);
     }
 
     .room-canvas__moulding {
       position: absolute;
       inset: 14px;
-      border: 2px solid rgba(255, 253, 249, 0.72);
+      border: 2px solid rgba(255, 253, 249, 0.75);
       border-radius: 12px;
       pointer-events: none;
     }
@@ -343,8 +342,7 @@
       position: relative;
       z-index: 1;
       align-self: flex-start;
-      background: rgba(255, 253, 249, 0.9);
-      backdrop-filter: blur(8px);
+      background-color: rgba(255, 253, 249, 0.92);
       padding: 6px 12px;
       border-radius: 999px;
       font-size: 0.78rem;
@@ -355,16 +353,14 @@
     .room-canvas__card {
       position: relative;
       z-index: 1;
-      background: rgba(255, 253, 249, 0.94);
-      backdrop-filter: blur(10px);
+      background-color: rgba(255, 253, 249, 0.95);
       border-radius: var(--radius-sm);
       padding: 18px;
       box-shadow: var(--shadow-sm);
-      transition: transform 0.35s var(--ease-out);
     }
 
     .room-canvas__swatch-name {
-      font-family: "Cormorant Garamond", serif;
+      font-family: var(--font-serif);
       font-size: 1.65rem;
       font-weight: 600;
       line-height: 1.1;
@@ -400,7 +396,7 @@
       border: 2px solid transparent;
       border-radius: 12px;
       padding: 6px;
-      background: var(--bg);
+      background-color: var(--bg);
       cursor: pointer;
       text-align: left;
       transition: transform 0.22s var(--ease-out), border-color 0.22s ease;
@@ -412,14 +408,14 @@
 
     .swatch-btn.is-active {
       border-color: var(--ink);
-      background: #fff;
+      background-color: #ffffff;
     }
 
     .swatch-chip {
       height: 34px;
       border-radius: 8px;
       margin-bottom: 6px;
-      border: 1px solid rgba(24, 33, 29, 0.1);
+      border: 1px solid rgba(24, 33, 29, 0.12);
     }
 
     .swatch-btn span {
@@ -433,5 +429,895 @@
 
     /* Marquee Strip */
     .marquee {
-      background: var(--ink);
-      color: #
+      background-color: var(--ink);
+      color: #f6f2ea;
+      padding: 14px 0;
+      overflow: hidden;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .marquee__track {
+      display: flex;
+      gap: 36px;
+      width: max-content;
+      animation: marqueeScroll 28s linear infinite;
+      font-size: 0.86rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    .marquee:hover .marquee__track {
+      animation-play-state: paused;
+    }
+
+    .marquee__item {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+    }
+
+    .marquee__sep {
+      color: var(--gold);
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Sections */
+    .section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 84px 24px;
+    }
+
+    .section__head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: 42px;
+    }
+
+    .section__head h2 {
+      font-size: clamp(2.1rem, 4vw, 3.2rem);
+      max-width: 18ch;
+    }
+
+    .section__head p {
+      max-width: 44ch;
+      color: var(--ink-muted);
+      font-size: 0.98rem;
+    }
+
+    /* Tabs & Service Cards */
+    .tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 6px;
+      background-color: var(--surface-alt);
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+
+    .tab-btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: none;
+      background-color: transparent;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s var(--ease-out);
+    }
+
+    .tab-btn.is-active {
+      background-color: var(--accent);
+      color: #fffdf9;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out), border-color 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(29, 78, 62, 0.35);
+    }
+
+    .card__num {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      color: var(--terracotta);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .card h3 {
+      font-size: 1.7rem;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--ink-muted);
+      font-size: 0.94rem;
+      margin-bottom: 18px;
+    }
+
+    .card__tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background-color: var(--bg);
+      color: var(--accent);
+    }
+
+    /* Process / Neighbourhoods Split */
+    .split-band {
+      background-color: var(--surface-alt);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 44px;
+      align-items: start;
+    }
+
+    .step-list {
+      display: grid;
+      gap: 18px;
+    }
+
+    .step-item {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .step-item__badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background-color: var(--accent);
+      color: #ffffff;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      font-size: 0.9rem;
+    }
+
+    .step-item h3 {
+      font-size: 1.45rem;
+      margin-bottom: 4px;
+    }
+
+    .step-item p {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    .neighbourhoods-box {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .neighbourhoods-box h3 {
+      font-size: 1.9rem;
+      margin-bottom: 10px;
+    }
+
+    .neighbourhoods-box p {
+      color: var(--ink-muted);
+      font-size: 0.93rem;
+      margin-bottom: 20px;
+    }
+
+    .zone-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .zone-pill {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: transform 0.2s var(--ease-out), background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .zone-pill:hover {
+      transform: translateY(-2px);
+      background-color: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    /* Quote Form */
+    .quote-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .quote-form {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-lg);
+      display: grid;
+      gap: 16px;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background-color: var(--bg);
+      font-size: 0.94rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .field input[type="range"] {
+      padding: 4px 0;
+      border: none;
+      background: transparent;
+      box-shadow: none;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(29, 78, 62, 0.14);
+    }
+
+    .estimate-preview {
+      background-color: var(--surface-alt);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.9rem;
+    }
+
+    .estimate-preview strong {
+      font-size: 1.05rem;
+      color: var(--accent);
+    }
+
+    .form-status {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--accent);
+      min-height: 1.4em;
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--ink);
+      color: rgba(246, 242, 234, 0.8);
+      padding: 44px 24px;
+      font-size: 0.88rem;
+    }
+
+    .footer__inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    /* Scroll Reveal Animations (transform & opacity only) */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out);
+      will-change: transform, opacity;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .eyebrow__dot,
+      .marquee__track {
+        animation: none;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .btn,
+      .card,
+      .swatch-btn,
+      .zone-pill,
+      .room-canvas {
+        transition: none;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .split-grid,
+      .quote-grid,
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav__links {
+        display: none;
+      }
+      .swatch-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .field-row,
+      .hero__stats {
+        grid-template-columns: 1fr;
+      }
+      .swatch-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar" id="scrollBar"></div>
+  </div>
+
+  <header class="nav">
+    <div class="nav__inner">
+      <a href="#top" class="brand">
+        <span class="brand__mark" aria-hidden="true"><span>N</span></span>
+        <span>Northline Coat &amp; Trim</span>
+      </a>
+      <nav class="nav__links" aria-label="Primary navigation">
+        <a href="#services">Services</a>
+        <a href="#process">Our Process</a>
+        <a href="#areas">Toronto Areas</a>
+        <a href="#quote">Free Quote</a>
+      </nav>
+      <a href="#quote" class="btn btn--primary">Book Estimate</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">
+          <span class="eyebrow__dot" aria-hidden="true"></span>
+          <span>Serving Greater Toronto Homes &amp; Condos</span>
+        </div>
+        <h1>Architectural finishes that make Toronto rooms feel <em>composed</em>.</h1>
+        <p class="hero__lead">
+          Clean prep, crisp cut lines, low-VOC coatings, and cabinet spray finishes built for heritage semis, modern condos, and busy family homes across the GTA.
+        </p>
+        <div class="hero__actions">
+          <a href="#quote" class="btn btn--primary">Request a Free Quote</a>
+          <a href="#services" class="btn btn--ghost">Explore Services</a>
+        </div>
+        <div class="hero__stats">
+          <div class="stat">
+            <strong>4.9 ★</strong>
+            <span>Local homeowner rating</span>
+          </div>
+          <div class="stat">
+            <strong>2-Yr</strong>
+            <span>Workmanship warranty</span>
+          </div>
+          <div class="stat">
+            <strong>100%</strong>
+            <span>Dust-controlled prep</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="swatch-stage" aria-label="Interactive wall colour previewer">
+        <div class="room-canvas" id="roomCanvas">
+          <div class="room-canvas__moulding" aria-hidden="true"></div>
+          <div class="room-canvas__badge" id="roomFinishBadge">Eggshell • Low-VOC</div>
+          <div class="room-canvas__card">
+            <div class="room-canvas__swatch-name" id="swatchTitle">Rosedale Sage</div>
+            <p class="room-canvas__meta" id="swatchDesc">
+              Muted botanical green that softens bright south-facing Toronto light.
+            </p>
+          </div>
+        </div>
+
+        <div class="swatch-picker">
+          <span class="swatch-picker__label">Test a Signature Wall Shade</span>
+          <div class="swatch-grid" id="swatchGrid"></div>
+        </div>
+      </aside>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span class="marquee__item">Interior Walls &amp; Ceilings <span class="marquee__sep">✦</span></span>
+        <span class="marquee__item">HVLP Kitchen Cabinet Spraying <span class="marquee__sep">✦</span></span>
+        <span class="marquee__item">Baseboards, Crown &amp; Doors <span class="marquee__sep">✦</span></span>
+        <span class="marquee__item">Drywall &amp; Plaster Repair <span class="marquee__sep">✦</span></span>
+        <span class="marquee__item">High Park • Leaside • Leslieville • The Beaches <span class="marquee__sep">✦</span></span>
+        <span class="marquee__item">Interior Walls &amp; Ceilings <span class="marquee__sep">✦</span></span>
+        <span class="marquee__item">HVLP Kitchen Cabinet Spraying <span class="marquee__sep">✦</span></span>
+        <span class="marquee__item">Baseboards, Crown &amp; Doors <span class="marquee__sep">✦</span></span>
+        <span class="marquee__item">Drywall &amp; Plaster Repair <span class="marquee__sep">✦</span></span>
+        <span class="marquee__item">High Park • Leaside • Leslieville • The Beaches <span class="marquee__sep">✦</span></span>
+      </div>
+    </div>
+
+    <section class="section" id="services">
+      <div class="section__head reveal">
+        <div>
+          <span class="eyebrow">Craft &amp; Finishes</span>
+          <h2>Tailored painting for every room in your home.</h2>
+        </div>
+        <p>
+          Every quote includes thorough surface sanding, caulking, stain blocking, floor protection, and daily tidy-ups before our crew leaves.
+        </p>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Service categories">
+        <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-filter="all">All Services</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-filter="interior">Interior &amp; Trim</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-filter="cabinetry">Cabinetry</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-filter="exterior">Exterior &amp; Prep</button>
+      </div>
+
+      <div class="cards-grid" id="servicesGrid"></div>
+    </section>
+
+    <section class="split-band" id="process">
+      <div class="section">
+        <div class="split-grid">
+          <div class="reveal">
+            <span class="eyebrow">How We Work</span>
+            <h2 class="serif" style="font-size: clamp(2.1rem, 3.8vw, 3rem); margin-bottom: 14px;">
+              Predictable timelines without the mess.
+            </h2>
+            <p style="color: var(--ink-muted); margin-bottom: 26px;">
+              We show up when promised, protect your floors and furniture properly, and walk through every room with you before wrapping up.
+            </p>
+
+            <div class="step-list">
+              <div class="step-item">
+                <div class="step-item__badge">01</div>
+                <div>
+                  <h3>Walkthrough &amp; Written Quote</h3>
+                  <p>Clear room-by-room scope, paint sheen recommendations, and transparent pricing within 24 hours.</p>
+                </div>
+              </div>
+              <div class="step-item">
+                <div class="step-item__badge">02</div>
+                <div>
+                  <h3>Prep, Sand &amp; Masking</h3>
+                  <p>Patching nail pops and plaster cracks, sanding glossy surfaces, and masking floors and fixtures.</p>
+                </div>
+              </div>
+              <div class="step-item">
+                <div class="step-item__badge">03</div>
+                <div>
+                  <h3>Prime, Coat &amp; Final Walk</h3>
+                  <p>Two full finish coats with crisp edge lines, followed by a shared punch-list check before final sign-off.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="neighbourhoods-box reveal" id="areas">
+            <h3>Toronto Neighbourhoods We Serve</h3>
+            <p>
+              Local crews operating daily across central and inner-ring Toronto neighbourhoods, with seasonal exterior scheduling from spring through early autumn.
+            </p>
+            <div class="zone-pills">
+              <span class="zone-pill">Rosedale</span>
+              <span class="zone-pill">Leaside</span>
+              <span class="zone-pill">High Park</span>
+              <span class="zone-pill">Leslieville</span>
+              <span class="zone-pill">The Beaches</span>
+              <span class="zone-pill">Danforth / Riverdale</span>
+              <span class="zone-pill">North York</span>
+              <span class="zone-pill">Etobicoke</span>
+              <span class="zone-pill">Annex &amp; Yorkville</span>
+              <span class="zone-pill">Trinity Bellwoods</span>
+            </div>
+            <p style="margin-bottom: 0; font-size: 0.85rem;">
+              <strong>Need a quick ballpark?</strong> Scroll down to estimate a room or request an in-person walkthrough.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="quote">
+      <div class="quote-grid">
+        <div class="reveal">
+          <span class="eyebrow">Free Estimate</span>
+          <h2 class="serif" style="font-size: clamp(2.2rem, 4vw, 3.3rem); margin-bottom: 14px;">
+            Get a fast quote for your Toronto project.
+          </h2>
+          <p style="color: var(--ink-muted); margin-bottom: 22px;">
+            Share a few quick details below. Use the rough estimator inside the form to get a ballpark range right away, then submit your note so we can follow up.
+          </p>
+          <div class="card" style="padding: 20px;">
+            <p style="margin-bottom: 6px; color: var(--ink); font-weight: 600;">Direct Contact</p>
+            <p style="margin-bottom: 4px; font-size: 0.9rem;">Phone: (416) 555-0194</p>
+            <p style="margin-bottom: 0; font-size: 0.9rem;">Email: estimates@northlinecoat.example</p>
+          </div>
+        </div>
+
+        <form class="quote-form reveal" id="quoteForm">
+          <div class="field-row">
+            <div class="field">
+              <label for="name">Your Name</label>
+              <input id="name" name="name" type="text" placeholder="Jordan Patel" required />
+            </div>
+            <div class="field">
+              <label for="email">Email Address</label>
+              <input id="email" name="email" type="email" placeholder="jordan@example.com" required />
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="neighbourhood">Toronto Area</label>
+              <select id="neighbourhood" name="neighbourhood">
+                <option value="Downtown / Annex">Downtown / Annex</option>
+                <option value="East End (Leslieville / Beaches)">East End (Leslieville / Beaches)</option>
+                <option value="Midtown / Leaside">Midtown / Leaside</option>
+                <option value="West End / High Park">West End / High Park</option>
+                <option value="North York / Etobicoke">North York / Etobicoke</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="serviceType">Primary Service</label>
+              <select id="serviceType" name="serviceType">
+                <option value="interior" data-base="650">Interior Walls &amp; Ceilings</option>
+                <option value="trim" data-base="550">Trim, Doors &amp; Baseboards</option>
+                <option value="cabinets" data-base="2400">Kitchen Cabinet Refinishing</option>
+                <option value="exterior" data-base="2800">Exterior Trim / Porch</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="rooms">Estimated Rooms / Doors / Sections: <span id="roomCountLabel">3</span></label>
+            <input id="rooms" name="rooms" type="range" min="1" max="12" value="3" />
+          </div>
+
+          <div class="estimate-preview" aria-live="polite">
+            <span>Rough ballpark (excl. tax):</span>
+            <strong id="ballparkRange">$1,650 – $2,250 CAD</strong>
+          </div>
+
+          <div class="field">
+            <label for="notes">Project Details</label>
+            <textarea id="notes" name="notes" rows="3" placeholder="Tell us about ceiling heights, plaster repairs, colour ideas, or target dates..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn--primary">Send Quote Request</button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer__inner">
+      <div>
+        <strong style="color: #ffffff; font-size: 1rem;">Northline Coat &amp; Trim</strong>
+        <p style="margin-top: 4px;">Residential &amp; cabinet painting across Toronto, Ontario.</p>
+      </div>
+      <div>
+        <p>Sample template ready for GitHub Pages • Replace placeholder contact info before launch.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const SWATCHES = [
+        {
+          name: "Rosedale Sage",
+          hex: "#cbd5c8",
+          finish: "Eggshell • Low-VOC",
+          desc: "Muted botanical green that softens bright south-facing Toronto light."
+        },
+        {
+          name: "Ossington Clay",
+          hex: "#d6a48e",
+          finish: "Matte • Washable",
+          desc: "Warm terracotta clay that adds depth to dining rooms and entryways."
+        },
+        {
+          name: "Harbour Mist",
+          hex: "#e9e5dc",
+          finish: "Eggshell • Zero-VOC",
+          desc: "Balanced warm off-white that avoids stark blue or yellow undertones."
+        },
+        {
+          name: "Humber Slate",
+          hex: "#4c5c68",
+          finish: "Satin • Trim & Accent",
+          desc: "Deep slate blue-grey tailored for powder rooms, libraries, or feature walls."
+        },
+        {
+          name: "Ochre Brass",
+          hex: "#dfb86a",
+          finish: "Eggshell • Accent",
+          desc: "Sunlit ochre tone that pairs naturally with oak flooring and brass hardware."
+        }
+      ];
+
+      const SERVICES = [
+        {
+          num: "01",
+          category: "interior",
+          title: "Interior Walls & Ceilings",
+          desc: "Smooth roller and cut-in work with flat ceiling finishes and scrubbable wall sheens for living spaces, bedrooms, and hallways.",
+          tag: "Eggshell & Matte"
+        },
+        {
+          num: "02",
+          category: "interior",
+          title: "Trim, Doors & Baseboards",
+          desc: "Crisp caulk lines, scuffed-door repair, and durable enamel finishes for baseboards, window casings, and interior doors.",
+          tag: "Semi-Gloss & Satin"
+        },
+        {
+          num: "03",
+          category: "cabinetry",
+          title: "Kitchen Cabinet Refinishing",
+          desc: "Degreasing, sanding, bonding primer, and fine-finish spraying on doors and drawer fronts for a factory-style look.",
+          tag: "Cabinet Enamel"
+        },
+        {
+          num: "04",
+          category: "exterior",
+          title: "Drywall & Plaster Patching",
+          desc: "Seamless repairs for settling cracks, tape seams, fixture holes, and water-stained ceilings before priming.",
+          tag: "Prep & Repair"
+        },
+        {
+          num: "05",
+          category: "exterior",
+          title: "Porches, Fascia & Exterior Trim",
+          desc: "Weather-ready coatings for wood porches, soffits, fascia, and entry doors built to handle freeze-thaw cycles.",
+          tag: "Weather-Resistant"
+        },
+        {
+          num: "06",
+          category: "cabinetry",
+          title: "Condo Refresh Packages",
+          desc: "Fast, low-odour repainting tailored for Toronto condos with building booking rules and tight elevator windows.",
+          tag: "Low-Odour"
+        }
+      ];
+
+      const swatchGrid = document.getElementById("swatchGrid");
+      const roomCanvas = document.getElementById("roomCanvas");
+      const swatchTitle = document.getElementById("swatchTitle");
+      const swatchDesc = document.getElementById("swatchDesc");
+      const roomFinishBadge = document.getElementById("roomFinishBadge");
+
+      function selectSwatch(index, buttonEl) {
+        const item = SWATCHES[index];
+        if (!item) return;
+        roomCanvas.style.backgroundColor = item.hex;
+        swatchTitle.textContent = item.name;
+        swatchDesc.textContent = item.desc;
+        roomFinishBadge.textContent = item.finish;
+
+        document.querySelectorAll(".swatch-btn").forEach((btn) => {
+          btn.classList.remove("is-active");
+          btn.setAttribute("aria-pressed", "false");
+        });
+        if (buttonEl) {
+          buttonEl.classList.add("is-active");
+          buttonEl.setAttribute("aria-pressed", "true");
+        }
+      }
+
+      if (swatchGrid) {
+        SWATCHES.forEach((swatch, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "swatch-btn" + (idx === 0 ? " is-active" : "");
+          btn.setAttribute("aria-pressed", idx === 0 ? "true" : "false");
+
+          const chip = document.createElement("div");
+          chip.className = "swatch-chip";
+          chip.style.backgroundColor = swatch.hex;
+
+          const label = document.createElement("span");
+          label.textContent = swatch.name;
+
+          btn.append(chip, label);
+          btn.addEventListener("click", () => selectSwatch(idx, btn));
+          swatchGrid.appendChild(btn);
+        });
+        selectSwatch(0, swatchGrid.firstElementChild);
+      }
+
+      const servicesGrid = document.getElementById("servicesGrid");
+      const tabButtons = document.querySelectorAll(".tab-btn");
+
+      function renderServices(filter) {
+        if (!servicesGrid) return;
+        const filtered = filter === "all"
+          ? SERVICES
+          : SERVICES.filter((s) => s.category === filter);
+
+        servicesGrid.replaceChildren(...filtered.map((item) => {
+          const article = document.createElement("article");
+          article.className = "card reveal is-visible";
+
+          const num = document.createElement("div");
+          num.className = "card__num";
+          num.textContent = item.num;
+
+          const title = document.createElement("h3");
+          title.textContent = item.title;
+
+          const desc = document.createElement("p");
+          desc.textContent = item.desc;
+
+          const tag = document.createElement("span");
+          tag.className = "card__tag";
+          tag.textContent = item.tag;
+
+          article.append(num, title, desc, tag);
+          return article;
+        }));
+      }
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          tabButtons.forEach((b) => {
+            b.classList.remove("is-active");
+            b.setAttribute("aria-selected", "false");
+          });
+          btn.classList.add("is-active");
+          btn.setAttribute("aria-selected", "true");
+          renderServices(btn.dataset.filter || "all");
+        });
+      });
+      renderServices("all");
+
+      const scrollBar = document.getElementById("scrollBar");
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (!prefersReducedMotion && "IntersectionObserver" in window) {
+        let ticking = false;
+        window.addEventListener("scroll", () => {
+          if (!ticking && scrollBar) {
+            window.requestAnimationFrame(() => {
+              const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+              const progress = docHeight > 0 ? Math.min(Math.max(window.scrollY / docHeight, 0), 1) : 0;
+              scrollBar.style.transform = `scaleX(${progress})`;
+              ticking = false;
+            });
+            ticking = true;
+          }
+        }, { passive: true });
+
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: "0px 0px -16px 0px" });
+
+        document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+      } else {
+        document.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-visible"));
+      }
+
+      const serviceSelect = document.getElementById("serviceType");
+      const roomsInput = document.getElementById("rooms");
+      const roomCountLabel = document.getElementById("roomCountLabel");
+      const ballparkRange = document.getElementById("ballparkRange");
+      const quoteForm = document.getElementById("quoteForm");
+      const formStatus = document.getElementById("formStatus");
+
+      function updateEstimate() {
+        if (!roomsInput || !serviceSelect || !roomCountLabel || !ballparkRange) return;
+        const count = Number(roomsInput.value);
+        const selectedOpt = serviceSelect.options[serviceSelect.selectedIndex];
+        const base = Number(selectedOpt?.dataset.base || 650);
+        roomCountLabel.textContent = String(count);
+
+        const low = Math.round((base * (0.75 + count * 0.25)) / 50) * 50;
+        const high = Math.round((low * 1.32) / 50) * 50;
+        ballparkRange.textContent = `$${low.toLocaleString()} – $${high.toLocaleString()} CAD`;
+      }
+
+      serviceSelect?.addEventListener("change", updateEstimate);
+      roomsInput?.addEventListener("input", updateEstimate);
+      updateEstimate();
+
+      quoteForm?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const nameVal = document.getElementById("name")?.value.trim() || "there";
+        const areaVal = document.getElementById("neighbourhood")?.value || "Toronto";
+        if (formStatus && ballparkRange) {
+          formStatus.textContent = `Draft quote summary noted for ${nameVal} (${areaVal}) — ${ballparkRange.textContent}. Connect Formspree, Netlify Forms, or an email endpoint to receive live submissions.`;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
